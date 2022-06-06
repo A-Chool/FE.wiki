@@ -2,6 +2,11 @@
 → 상황 : 유저가 소셜로그인을 했을 경우 사파리나 파이어 폭스 브라우저에서는 정상적으로 토큰이 쿠키에 저장이 되었으나 크롬 브라우저에서는 저장이 되지않음 
 
 → 해결 : 쿠키에 토큰을 넣는 로직 부분에서 path의 값이 지정되지 않음으로 인해 웹어플리케이션의 모든 URL 범위에서 전송이 가능하도록 path = / 로 값을 변경
+    const setCookie = (Authorization, value, exp = 5) => {
+      let date = new Date();
+      date.setTime(date.getTime() + exp * 24 * 60 * 60 * 1000);
+      document.cookie = `${Authorization}=${value}; expires=${date.toUTCString()}; path=/;`;
+    };
 <br>
 <br>
 
