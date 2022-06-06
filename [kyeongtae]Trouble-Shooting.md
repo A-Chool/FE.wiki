@@ -30,3 +30,52 @@
 
 ***
 
+### 3) AWS Amplify로 배포후 소셜로그인이 되지 않는 현상
+→ 상황 : AWS Amplify로 배포후 유저가 소셜로그인을 했을 경우 REDIRECT_URI로 요청을 보내 값을 받아오지만 로그인이 되지 않는 상황
+
+→ 해결 : AWS Amplify console 에 환경변수를 설정해주어서 해결하였음
+
+***
+
+### 4) 통계페이지 첫 진입시 로딩이 되지 않는 현상
+→ 상황 : 통계페이지 첫 진입시 그래프에 들어가야 하는 값이 undefined가 뜨며 map 함수가 작동하지 않아서 오류가 나오는 상황
+
+→ 해결 : rank 모듈의 initialState에 초기값에 빈 배열을 넣어서 해결하였음
+
+    const initialState = {
+      rank : [],
+      carrot : [
+        {
+          day: '2022-01-01', 
+          value: 0
+        },
+        {
+          day: '2022-01-02', 
+          value: 1
+        },
+      ],
+      line : {
+          usersAvg:[],
+          myTotal:[]
+        }
+    }
+
+→ 지금까진 운좋게 이런일이 없어서 initialState의 중요성을 모르고있었는대 해당 문제를 2일동안 삽질하면서 중요성을 마음깊이 알게되었다....
+
+***
+
+### 5) textarea에서 엔터가 입력된 글이 div에선 줄바꿈이 되지 않는 문제
+→ 상황 : textarea에서 엔터로 줄바꿈을 입력하고 저장했을 경우 \n 이 입력되어서 줄바꿈이 되어야 하지만 되지않는 상황
+
+→ 해결 : react에선 \n 을 인식하지 못해 생기는 문제였고 서버에서 받아온 데이터를 \n 을 기준으로 쪼개서 입력해주는 방법으로 해결
+
+    const split = groundRule?.split("\n").map((line) => {
+      return (
+        <span>
+            {line}
+          <br />
+        </span>
+      );
+    })
+
+***
